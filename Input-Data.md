@@ -1,4 +1,4 @@
-# Intro
+## Intro
 
 The input data consists of three files:
 - generalInput.xlsx
@@ -7,40 +7,40 @@ The input data consists of three files:
 
 Example data has been provided in the [*src/data*](../../blob/main/protect_baltic/src/data) folder.
 
-# General Input
+## General Input
 
 ```generalInput.xlsx``` contains descriptions of the model domain:
 
-### ID sheets
+#### ID sheets
 
-![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets.png)
+![image](../../raw/main/protect_baltic/docs/wiki/input_id_sheets.png)
 
 #### ```sheet:Measure ID```
-![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_measure.png)
+![image](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_measure.png)
 - Unique identifiers for measures
 
 #### ```sheet:Activity ID```
-![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_activity.png)
+![image](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_activity.png)
 - Unique identifiers for activities
 
 #### ```sheet:Pressure ID```
-![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_pressure.png)
+![image](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_pressure.png)
 - Unique identifiers for pressures
 
 #### ```sheet:State ID```
-![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_state.png)
+![image](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_state.png)
 - Unique identifiers for states
 
 #### ```sheet:Area ID```
-![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_area.png)
+![image](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_area.png)
 - Unique identifiers for areas
 
 #### ```sheet:Case ID```
-![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_case.png)
+![image](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_case.png)
 - Unique identifiers for cases
 
 #### ```sheet:ActMeas```
-![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_actmeas.png)
+![image](../../raw/main/protect_baltic/docs/wiki/input_actmeas.png)
 - Implemented measure cases, all rows are independent, multiple IDs can be joined by a semi-colon.
     - ```column:ID```: Unique case id, linked to ```sheet:Case ID```
     - ```column:measure```: Measure type ID, linked to ```sheet:Measure ID```
@@ -52,7 +52,7 @@ Example data has been provided in the [*src/data*](../../blob/main/protect_balti
     - ```column:area_id```: Area ID, linked to ```sheet:Area ID```
 
 #### ```sheet:ActPres```
-![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_actpres.png)
+![image](../../raw/main/protect_baltic/docs/wiki/input_actpres.png)
 - Activity-Pressure links, how much the individual activities contribute to the pressures
     - ```column:Activity```: Activity ID, linked to ```sheet:Activity ID```
     - ```column:Pressure```: Pressure ID, linked to ```sheet:Pressure ID```
@@ -62,7 +62,7 @@ Example data has been provided in the [*src/data*](../../blob/main/protect_balti
     - ```column:Max#```: Highest potential contribution (%)
 
 #### ```sheet:DEV_scenarios```
-![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_dev_scenarios.png)
+![image](../../raw/main/protect_baltic/docs/wiki/input_dev_scenarios.png)
 - Activity development scenarios
     - ```column:Activity```: Activity ID, linked to ```sheet:Activity ID```
     - ```column:BAU```: Business As Usual, how much the activity will change without extra action (fraction)
@@ -71,7 +71,7 @@ Example data has been provided in the [*src/data*](../../blob/main/protect_balti
     - ```column:ChangeMax```: Highest potential change (fraction)
 
 #### ```sheet:Overlaps```
-![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_overlaps.png)
+![image](../../raw/main/protect_baltic/docs/wiki/input_overlaps.png)
 - Interaction between separate measures, how joint implementation affects measure efficiency
     - ```column:Overlap```: Overlap ID
     - ```column:Pressure```: Pressure ID, linked to ```sheet:Pressure ID```
@@ -81,41 +81,51 @@ Example data has been provided in the [*src/data*](../../blob/main/protect_balti
     - ```column:Multiplier```: Multiplier (fraction), how much of the ```column:Overlapped``` measure's effect will be observed if ```column:Overlapping``` is also implemented
 
 #### ```sheet:SubPres```
-![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_subpres.png)
+![image](../../raw/main/protect_baltic/docs/wiki/input_subpres.png)
 - Links between separate pressures, where *subpressures* make up part of *state pressures*
     - ```column:Reduced pressure```: Subpressure ID, linked to ```sheet:Pressure ID```
     - ```column:State pressure```: State pressure ID, linked to ```sheet:Pressure ID```
     - ```column:Equivalence```: Equivalence between ```column:Reduced pressure``` and ```column:State pressure```, i.e. how much of the *state pressure* is made up of the *subpressure*, where values between 0 and 1 are treated as fractions, and other values as either no quantified equivalence or no reduction from pressures
     - ```column:State```: State ID, linked to ```sheet:State ID```
 
-# Measure efficiencies
+## Measure efficiencies
 
 ```measureEffectInput.xslx``` contains survey data on the effects of measures on activity-pressure pairs as surved by expert panels:
 
-- ```sheet:MTEQ```: General information on the survey questions, each row corresponds to a unique activity-pressure pair, the value 0 (zero) for the Activity, Pressure and State columns is used to denote no value, used for *direct to pressure* / *direct to state* measures
+#### ```sheet:MTEQ```
+![image](../../raw/main/protect_baltic/docs/wiki/input_mteq.png)
+- General information on the survey questions, each row corresponds to a unique activity-pressure pair, the value 0 (zero) for the Activity, Pressure and State columns is used to denote no value, used for *direct to pressure* / *direct to state* measures
     - ```column:Survey ID```: Survey ID, each unique id corresponds to a specific sheet in ```measureEffectInput.xslx```
     - ```column:Activity```: Activity ID, linked to ```generalInput.xlsx:Activity ID```
     - ```column:Pressure```: Pressure ID, linked to ```generalInput.xlsx:Pressure ID```
     - ```column:State```: State ID, linked to ```generalInput.xlsx:State ID```
     - ```column:AMT```: Amount of measures linked to the activity-pressure pair in the corresponding survey sheet
     - ```column:Exp#```: Expert columns, details the number of experts that gave each answer, used for weighting
-- ```sheet:Surveys```: Survey sheets detailing the effects of the measures on the activity-pressure pairs in ```sheet:MTEQ```
+
+#### ```sheet:Surveys```
+![image](../../raw/main/protect_baltic/docs/wiki/input_measeff_survey.png)
+- Survey sheets detailing the effects of the measures on the activity-pressure pairs in ```sheet:MTEQ```
     - ```column:expert ID```: Expert ID, linked to the corresponding expert columns in ```sheet:MTEQ```
     - ```column:#```: Measure IDs as columns, linked to ```generalInput.xlsx:Measure ID```, each measure takes two columns
         - the first column describes the most likely reduction (%) of the measure on the activity-pressure pair
         - the second column describes the potential uncertainty range (%) regarding the reduction
     - ```column:ME```: The actual effect of the most effective measure for the current activity-pressure pair
 
-# Pressure contributions and GES thresholds
+## Pressure contributions and GES thresholds
 
 ```pressureStateInput.xlsx``` contains survey data on pressure contributions to states and total pressure load reduction targets:
 
-- ```sheet:PSQ```: General information on the survey questions, each row corresponds to a unique state-area pair
+#### ```sheet:PSQ```
+![image](../../raw/main/protect_baltic/docs/wiki/input_psq.png)
+- General information on the survey questions, each row corresponds to a unique state-area pair
     - ```column:State```: State ID, linked to ```generalInput.xlsx:State ID```
     - ```column:area_id```: Area ID, linked to ```generalInput.xlsx:Area ID```, multiple IDs can be joined by a semi-colon
     - ```column:GES known```: Is the GES threshold known, 0 for no, 1 for yes
     - ```column:Exp#```: Expert columns, details the number of experts that gave each answer, used for weighting
-- ```sheet:Surveys```: Survey sheets detailing the contributions of individual pressures to states and the total pressure load reduction targets for the state, the targets are for PR (=GES), 10 %, 25 % and 50 % improvement in state
+
+#### ```sheet:Surveys```
+![image](../../raw/main/protect_baltic/docs/wiki/input_pressstate_survey.png)
+- Survey sheets detailing the contributions of individual pressures to states and the total pressure load reduction targets for the state, the targets are for PR (=GES), 10 %, 25 % and 50 % improvement in state
     - ```column:Expert```: Expert ID, linked to the corresponding expert columns in ```sheet:PSQ```, each expert's answers comprise a block of rows corresponding to the state-area pair rows in ```sheet:PSQ```
     - ```column:P#```: Pressure IDs, linked to ```generalInput.xlsx:Pressure ID```
     - ```column:S#```: Significance of corresponding ```column:P#```, used when weighing contributions of each pressure
