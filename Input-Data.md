@@ -13,15 +13,35 @@ Example data has been provided in the [*src/data*](../../blob/main/protect_balti
 
 ### ID sheets
 
-![id-sheets](../../blob/main/protect_baltic/docs/wiki/input_id_sheets.png)
+![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets.png)
 
-- ```sheet:Measure ID```: Unique identifiers for measures
-- ```sheet:Activity ID```: Unique identifiers for activities
-- ```sheet:Pressure ID```: Unique identifiers for pressures
-- ```sheet:State ID```: Unique identifiers for states
-- ```sheet:Area ID```: Unique identifiers for areas
-- ```sheet:Case ID```: Unique identifiers for cases
-- ```sheet:ActMeas```: Implemented measure cases, all rows are independent, multiple IDs can be joined by a semi-colon.
+#### ```sheet:Measure ID```
+![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_measure.png)
+- Unique identifiers for measures
+
+#### ```sheet:Activity ID```
+![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_activity.png)
+- Unique identifiers for activities
+
+#### ```sheet:Pressure ID```
+![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_pressure.png)
+- Unique identifiers for pressures
+
+#### ```sheet:State ID```
+![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_state.png)
+- Unique identifiers for states
+
+#### ```sheet:Area ID```
+![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_area.png)
+- Unique identifiers for areas
+
+#### ```sheet:Case ID```
+![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_id_sheets_case.png)
+- Unique identifiers for cases
+
+#### ```sheet:ActMeas```
+![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_actmeas.png)
+- Implemented measure cases, all rows are independent, multiple IDs can be joined by a semi-colon.
     - ```column:ID```: Unique case id, linked to ```sheet:Case ID```
     - ```column:measure```: Measure type ID, linked to ```sheet:Measure ID```
     - ```column:activity```: Relevant Activities, linked to ```sheet:Activity ID```, the value 0 (zero) means all relevant activities affected by the measure
@@ -30,27 +50,39 @@ Example data has been provided in the [*src/data*](../../blob/main/protect_balti
     - ```column:coverage```: Multiplier (fraction), represents how much of the area is covered by the measure
     - ```column:implementation```: Multiplier (fraction), represents how much of the measure is implemented
     - ```column:area_id```: Area ID, linked to ```sheet:Area ID```
-- ```sheet:ActPres```: Activity-Pressure links, how much the individual activities contribute to the pressures
+
+#### ```sheet:ActPres```
+![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_actpres.png)
+- Activity-Pressure links, how much the individual activities contribute to the pressures
     - ```column:Activity```: Activity ID, linked to ```sheet:Activity ID```
     - ```column:Pressure```: Pressure ID, linked to ```sheet:Pressure ID```
     - ```column:area_id```: Area ID, linked to ```sheet:Area ID```, multiple IDs can be joined by a semi-colon
     - ```column:Ml#```: Most likely contribution (%)
     - ```column:Min#```: Lowest potential contribution (%)
     - ```column:Max#```: Highest potential contribution (%)
-- ```sheet:DEV_scenarios```: Activity development scenarios
+
+#### ```sheet:DEV_scenarios```
+![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_dev_scenarios.png)
+- Activity development scenarios
     - ```column:Activity```: Activity ID, linked to ```sheet:Activity ID```
     - ```column:BAU```: Business As Usual, how much the activity will change without extra action (fraction)
     - ```column:ChangeMin```: Lowest potential change (fraction)
     - ```column:ChangeML```: Most likely change (fraction)
     - ```column:ChangeMax```: Highest potential change (fraction)
-- ```sheet:Overlaps```: Interaction between separate measures, how joint implementation affects measure efficiency
+
+#### ```sheet:Overlaps```
+![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_overlaps.png)
+- Interaction between separate measures, how joint implementation affects measure efficiency
     - ```column:Overlap```: Overlap ID
     - ```column:Pressure```: Pressure ID, linked to ```sheet:Pressure ID```
     - ```column:Activity```: Activity ID, linked to ```sheet:Activity ID```
     - ```column:Overlapping```: Overlapping measure ID, linked to ```sheet:Measure ID```
     - ```column:Overlapped```: Overlapped measure ID, linked to ```sheet:Measure ID```
     - ```column:Multiplier```: Multiplier (fraction), how much of the ```column:Overlapped``` measure's effect will be observed if ```column:Overlapping``` is also implemented
-- ```sheet:SubPres```: Links between separate pressures, where *subpressures* make up part of *state pressures*
+
+#### ```sheet:SubPres```
+![id-sheets](../../raw/main/protect_baltic/docs/wiki/input_subpres.png)
+- Links between separate pressures, where *subpressures* make up part of *state pressures*
     - ```column:Reduced pressure```: Subpressure ID, linked to ```sheet:Pressure ID```
     - ```column:State pressure```: State pressure ID, linked to ```sheet:Pressure ID```
     - ```column:Equivalence```: Equivalence between ```column:Reduced pressure``` and ```column:State pressure```, i.e. how much of the *state pressure* is made up of the *subpressure*, where values between 0 and 1 are treated as fractions, and other values as either no quantified equivalence or no reduction from pressures
