@@ -3,7 +3,7 @@ The input data consists of three files:
 - measureEffectInput.xlsx
 - pressureStateInput.xlsx
 
-Example data has been provided in the *src/data* folder.
+Example data has been provided in the [*src/data*](../../blob/main/protect_baltic/src/data) folder.
 
 ```generalInput.xlsx``` contains descriptions of the model domain:
 
