@@ -1,3 +1,5 @@
+# Intro
+
 The input data consists of three files:
 - generalInput.xlsx
 - measureEffectInput.xlsx
@@ -5,7 +7,13 @@ The input data consists of three files:
 
 Example data has been provided in the [*src/data*](../../blob/main/protect_baltic/src/data) folder.
 
+# General Input
+
 ```generalInput.xlsx``` contains descriptions of the model domain:
+
+### ID sheets
+
+![id-sheets](../../blob/main/protect_baltic/docs/wiki/input_id_sheets.png)
 
 - ```sheet:Measure ID```: Unique identifiers for measures
 - ```sheet:Activity ID```: Unique identifiers for activities
@@ -48,6 +56,8 @@ Example data has been provided in the [*src/data*](../../blob/main/protect_balti
     - ```column:Equivalence```: Equivalence between ```column:Reduced pressure``` and ```column:State pressure```, i.e. how much of the *state pressure* is made up of the *subpressure*, where values between 0 and 1 are treated as fractions, and other values as either no quantified equivalence or no reduction from pressures
     - ```column:State```: State ID, linked to ```sheet:State ID```
 
+# Measure efficiencies
+
 ```measureEffectInput.xslx``` contains survey data on the effects of measures on activity-pressure pairs as surved by expert panels:
 
 - ```sheet:MTEQ```: General information on the survey questions, each row corresponds to a unique activity-pressure pair, the value 0 (zero) for the Activity, Pressure and State columns is used to denote no value, used for *direct to pressure* / *direct to state* measures
@@ -63,6 +73,8 @@ Example data has been provided in the [*src/data*](../../blob/main/protect_balti
         - the first column describes the most likely reduction (%) of the measure on the activity-pressure pair
         - the second column describes the potential uncertainty range (%) regarding the reduction
     - ```column:ME```: The actual effect of the most effective measure for the current activity-pressure pair
+
+# Pressure contributions and GES thresholds
 
 ```pressureStateInput.xlsx``` contains survey data on pressure contributions to states and total pressure load reduction targets:
 
