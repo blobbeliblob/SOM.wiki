@@ -7,6 +7,8 @@ The input data consists of three files:
 
 Example data has been provided in the [*src/data*](../../blob/main/protect_baltic/src/data) folder.
 
+Please note that most column names are case sensitive.
+
 ## General Input
 
 ```generalInput.xlsx``` contains descriptions of the model domain:
