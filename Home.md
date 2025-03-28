@@ -1,3 +1,1 @@
-Welcome to the SOM wiki!
-
-Feel free to explore the various topics from the table of contents.
+Check out the SOM wiki from the [official repository](https://github.com/helcomsecretariat/SOM/wiki)
