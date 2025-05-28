@@ -1,1 +1,0 @@
-Check out the SOM wiki from the [official repository](https://github.com/helcomsecretariat/SOM/wiki)
